@@ -107,7 +107,10 @@ export async function createMonth(
         position: i,
       })),
     );
-    if (catError) throw catError;
+    if (catError) {
+      await supabase.from("budget_months").delete().eq("id", data.id);
+      throw catError;
+    }
   }
 }
 

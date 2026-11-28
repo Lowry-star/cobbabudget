@@ -139,7 +139,7 @@ function BudgetPage() {
       <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
           <Logo />
-          <nav className="flex items-center gap-1 rounded-full border bg-card p-1" aria-label="Month">
+          <nav className="order-3 flex w-full items-center justify-center gap-1 rounded-full border bg-card p-1 sm:order-none sm:w-auto" aria-label="Month">
             <Button asChild variant="ghost" size="icon" className="size-8 rounded-full">
               <Link to="/budget" search={{ m: shiftMonth(m, -1) }} aria-label="Previous month">
                 <ChevronLeft />
@@ -154,7 +154,7 @@ function BudgetPage() {
           </nav>
           <div className="flex items-center gap-2">
             <CurrencyPicker value={currency} onChange={changeCurrency} className="hidden sm:flex" />
-            <Button variant="ghost" size="sm" onClick={signOut} title={user.email ?? undefined}>
+            <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sign out" title={user.email ?? undefined}>
               <LogOut /> <span className="hidden sm:inline">Sign out</span>
             </Button>
           </div>

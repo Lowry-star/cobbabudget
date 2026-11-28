@@ -38,17 +38,15 @@ export function MoneyInput({ value, onCommit, className, id, ...rest }: Props) {
       value={draft}
       onFocus={(e) => {
         setFocused(true);
-        setDraft(String(value === 0 ? "" : value));
-        requestAnimationFrame(() => e.target.select());
+        e.target.select();
       }}
       onChange={(e) => setDraft(e.target.value)}
       onBlur={commit}
       onKeyDown={(e) => {
         if (e.key === "Enter") (e.target as HTMLInputElement).blur();
         if (e.key === "Escape") {
+          e.preventDefault();
           setDraft(formatPlain(value));
-          setFocused(false);
-          (e.target as HTMLInputElement).blur();
         }
       }}
       placeholder="0"
