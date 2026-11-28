@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_authenticated/budget")({
   validateSearch: z.object({
     m: z
       .string()
-      .regex(/^\d{4}-\d{2}$/)
+      .regex(/^\d{4}-(0[1-9]|1[0-2])$/)
       .optional()
       .catch(undefined),
   }),
@@ -72,7 +72,7 @@ function BudgetPage() {
   const { data: bundle } = useSuspenseQuery(monthQuery(m));
   const { data: previous } = useSuspenseQuery(previousPlanQuery(m));
   const { data: settings } = useSuspenseQuery(settingsQuery());
-  const [ruleId, setRuleId] = useState(SPLIT_RULES[0].id);
+  const [ruleId, setRuleId] = useState("50-30-20");
 
   const currency = settings?.currency ?? "GHS";
 
@@ -80,7 +80,10 @@ function BudgetPage() {
   const create = useBudgetAction(m, (a: { salary: number; lines: { name: string; bucket: string; planned: number }[] }) =>
     createMonth(m, a.salary, a.lines),
   );
-  const salary = useBudgetAction(m, (n: number) => updateSalary(bundle!.month.id, n));
+  const salary = useBudgetAction(m, (n: number) => {
+    if (!bundle) throw new Error("Create a budget first.");
+    return updateSalary(bundle.month.id, n);
+  });
   const update = useBudgetAction(m, (a: { id: string; patch: { name?: string; planned?: number } }) =>
     updateCategory(a.id, a.patch),
   );
@@ -91,8 +94,12 @@ function BudgetPage() {
   const unspend = useBudgetAction(m, deleteExpense);
 
   async function changeCurrency(code: string) {
-    await currencyAction.mutateAsync(code);
-    await qc.invalidateQueries({ queryKey: ["settings"] });
+    try {
+      await currencyAction.mutateAsync(code);
+      await qc.invalidateQueries({ queryKey: ["settings"] });
+    } catch {
+      // The mutation reports the failure.
+    }
   }
 
   async function signOut() {

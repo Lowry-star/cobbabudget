@@ -41,7 +41,7 @@ export function StartMonth({
 }) {
   const [salary, setSalary] = useState(previous ? String(previous.salary) : "");
   const [choice, setChoice] = useState<Choice>(previous ? "copy" : "starter");
-  const [ruleId, setRuleId] = useState(SPLIT_RULES[0].id);
+  const [ruleId, setRuleId] = useState("50-30-20");
   const amount = parseAmount(salary) ?? 0;
 
   function submit(e: FormEvent) {

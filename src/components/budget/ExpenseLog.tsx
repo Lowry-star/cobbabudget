@@ -27,7 +27,7 @@ function defaultDate(monthKey: string) {
 }
 
 function lastDay(monthKey: string) {
-  const [y, m] = monthKey.split("-").map(Number);
+  const [y = 2026, m = 1] = monthKey.split("-").map(Number);
   return `${monthKey}-${String(new Date(y, m, 0).getDate()).padStart(2, "0")}`;
 }
 
@@ -71,9 +71,13 @@ export function ExpenseLog({
       toast.error("Pick a category");
       return;
     }
-    await onAdd({ category_id: categoryId, amount: n, note: note.trim(), spent_on: date });
-    setAmount("");
-    setNote("");
+    try {
+      await onAdd({ category_id: categoryId, amount: n, note: note.trim(), spent_on: date });
+      setAmount("");
+      setNote("");
+    } catch {
+      // The mutation reports the failure; retain the form so it can be retried.
+    }
   }
 
   return (

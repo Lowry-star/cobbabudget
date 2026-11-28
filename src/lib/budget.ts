@@ -21,7 +21,7 @@ export const SPLIT_RULES: { id: string; rule: SplitRule; note: string }[] = [
 ];
 
 export function getRule(id: string): SplitRule {
-  return (SPLIT_RULES.find((r) => r.id === id) ?? SPLIT_RULES[0]).rule;
+  return SPLIT_RULES.find((r) => r.id === id)?.rule ?? { needs: 50, wants: 30, savings: 20 };
 }
 
 export const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -139,12 +139,12 @@ export function monthKey(date: Date): string {
 }
 
 export function shiftMonth(key: string, delta: number): string {
-  const [y, m] = key.split("-").map(Number);
+  const [y = 2026, m = 1] = key.split("-").map(Number);
   return monthKey(new Date(y, m - 1 + delta, 1));
 }
 
 export function monthLabel(key: string, style: "long" | "short" = "long"): string {
-  const [y, m] = key.split("-").map(Number);
+  const [y = 2026, m = 1] = key.split("-").map(Number);
   return new Date(y, m - 1, 1).toLocaleDateString("en", { month: style, year: "numeric" });
 }
 
