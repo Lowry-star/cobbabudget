@@ -48,9 +48,9 @@ export const Route = createFileRoute("/_authenticated/budget")({
   },
   head: () => ({
     meta: [
-      { title: "My budget — Payday" },
+      { title: "My budget — COBBA Budget" },
       { name: "description", content: "Your monthly salary plan and spending." },
-      { property: "og:title", content: "My budget — Payday" },
+      { property: "og:title", content: "My budget — COBBA Budget" },
       { property: "og:description", content: "Your monthly salary plan and spending." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

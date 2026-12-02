@@ -81,9 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Payday — Salary budget planner" },
+      { title: "COBBA Budget — Salary budget planner" },
       { name: "description", content: "Plan every part of your salary, track spending and save more each month." },
-      { property: "og:title", content: "Payday — Salary budget planner" },
+      { property: "og:title", content: "COBBA Budget — Salary budget planner" },
       { property: "og:description", content: "Plan every part of your salary, track spending and save more each month." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -11,10 +11,10 @@ export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Choose a new password — Payday" },
-      { name: "description", content: "Set a new password for your Payday account." },
-      { property: "og:title", content: "Choose a new password — Payday" },
-      { property: "og:description", content: "Set a new password for your Payday account." },
+      { title: "Choose a new password — COBBA Budget" },
+      { name: "description", content: "Set a new password for your COBBA Budget account." },
+      { property: "og:title", content: "Choose a new password — COBBA Budget" },
+      { property: "og:description", content: "Set a new password for your COBBA Budget account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -20,17 +20,17 @@ export const Route = createFileRoute("/auth")({
   beforeLoad: async ({ search }) => {
     const { data } = await supabase.auth.getSession();
     if (data.session) {
-      const stored = sessionStorage.getItem("payday:next") ?? undefined;
-      sessionStorage.removeItem("payday:next");
+      const stored = sessionStorage.getItem("cobba:next") ?? undefined;
+      sessionStorage.removeItem("cobba:next");
       throw redirect({ to: safePath(search.redirect ?? stored) });
     }
   },
   head: () => ({
     meta: [
-      { title: "Sign in — Payday" },
-      { name: "description", content: "Sign in or create your Payday account to plan your salary." },
-      { property: "og:title", content: "Sign in — Payday" },
-      { property: "og:description", content: "Sign in or create your Payday account." },
+      { title: "Sign in — COBBA Budget" },
+      { name: "description", content: "Sign in or create your COBBA Budget account to plan your salary." },
+      { property: "og:title", content: "Sign in — COBBA Budget" },
+      { property: "og:description", content: "Sign in or create your COBBA Budget account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -92,7 +92,7 @@ function AuthPage() {
   }
 
   async function social(provider: "google") {
-    sessionStorage.setItem("payday:next", next);
+    sessionStorage.setItem("cobba:next", next);
     const result = await lovable.auth.signInWithOAuth(provider, {
       redirect_uri: window.location.origin + "/auth",
     });

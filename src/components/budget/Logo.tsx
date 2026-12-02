@@ -11,9 +11,9 @@ export function Logo({ className, tone = "default" }: { className?: string; tone
         )}
         aria-hidden="true"
       >
-        P
+        C
       </span>
-      <span className="font-display text-xl font-semibold tracking-tight">Payday</span>
+      <span className="font-display text-xl font-semibold tracking-tight">COBBA Budget</span>
     </Link>
   );
 }
