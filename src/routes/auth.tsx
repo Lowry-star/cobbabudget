@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -92,7 +91,7 @@ function AuthPage() {
     }
   }
 
-  async function social(provider: "google" | "lovable") {
+  async function social(provider: "google") {
     sessionStorage.setItem("payday:next", next);
     const result = await lovable.auth.signInWithOAuth(provider, {
       redirect_uri: window.location.origin + "/auth",
@@ -138,10 +137,6 @@ function AuthPage() {
               <Button type="button" size="lg" className="btn-google rounded-lg" onClick={() => social("google")}>
                 <GoogleLogo />
                 Continue with Google
-              </Button>
-              <Button type="button" size="lg" variant="outline" onClick={() => social("lovable")}>
-                <LovableMark className="!size-[18px]" />
-                Continue with Lovable
               </Button>
               <div className="my-3 flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">
                 <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
